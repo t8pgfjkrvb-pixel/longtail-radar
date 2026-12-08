@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LongTail Radar — Solana Launch Survival Index</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">◉</div>
+    <div>
+      <h1>LongTail Radar</h1>
+      <p>Solana launch survival index · powered by CoinGecko onchain data</p>
+    </div>
+  </div>
+  <div class="livebox">
+    <span class="livedot"></span><span id="updatedAt">loading…</span>
+    <button id="refreshBtn">Refresh</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="grid2">
+  <div class="panel">
+    <h2>Launch survival by pool age</h2>
+    <p class="sub">Share of pools still holding ≥ $10k liquidity, grouped by age. The long tail dies fast — this is where. Sample note: trending + newest pools, so older buckets are survivors by construction; read as a cross-section, not a tracked cohort.</p>
+    <canvas id="cohortChart" width="640" height="260"></canvas>
+    <div id="cohortTable"></div>
+  </div>
+  <div class="panel">
+    <h2>Today's auto-recap</h2>
+    <p class="sub">Generated from live data. Copy it into a post or newsletter.</p>
+    <pre id="recap" class="recap">Loading…</pre>
+    <button id="copyRecap" class="primary">Copy recap</button>
+    <h3 class="mt">CoinGecko trending now</h3>
+    <div id="trending" class="trending"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panelhead">
+    <div>
+      <h2>Survival leaderboard</h2>
+      <p class="sub">Trending + newest Solana pools, scored 0–100. Click a row for the full breakdown.</p>
+    </div>
+    <div class="filters">
+      <button data-filter="all" class="chip active">All</button>
+      <button data-filter="fresh" class="chip">Launched &lt;24h</button>
+      <button data-filter="risk" class="chip">Grade F only</button>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Pool</th><th>Score</th><th>Trend 24h</th><th>Liquidity</th>
+        <th>Vol 24h</th><th>Vol/Liq</th><th>Buys/Sells</th><th>Δ24h</th><th>Age</th><th>Risk flags</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="panel">
+    <h2>Wallet survival check</h2>
+    <p class="sub">Paste any Solana wallet. We read it via public RPC (read-only, no signing) and score the long-tail tokens it holds.</p>
+    <div class="walletrow">
+      <input id="walletInput" placeholder="Solana wallet address…" spellcheck="false">
+      <button id="walletBtn" class="primary">Check wallet</button>
+    </div>
+    <div id="walletOut"></div>
+  </div>
+  <div class="panel">
+    <h2>How the survival score works</h2>
+    <ul class="method">
+      <li><b>Liquidity depth (25)</b> — log scale, $1k → 0 pts, $100k → full.</li>
+      <li><b>Liquidity/FDV sanity (20)</b> — real pools keep a meaningful share of FDV in the pool.</li>
+      <li><b>Trading activity (20)</b> — 24h volume/liquidity, healthy band 0.3–2.0.</li>
+      <li><b>Buy pressure (15)</b> — buys vs sells over 24h.</li>
+      <li><b>Price stability (10)</b> — half from the 24h change, half from the 24h max drawdown of hourly closes.</li>
+      <li><b>Maturity (10)</b> — older pools that kept their liquidity have survived something.</li>
+    </ul>
+    <p class="sub">Grades: A ≥75 · B 60–74 · C 45–59 · D 30–44 · F &lt;30. A research signal, not financial advice.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Data: CoinGecko onchain data (GeckoTerminal API) · CoinGecko API v3 · Solana public RPC. Static demo build — your browser fetches live data directly, no server involved. Built for the Superteam × CoinGecko “Long Tail” hackathon. Not financial advice.</p>
+</footer>
+
+<div id="drawer" class="drawer hidden">
+  <div class="drawerCard">
+    <button id="drawerClose">✕</button>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
